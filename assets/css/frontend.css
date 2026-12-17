@@ -1,0 +1,85 @@
+/* ---------- Buttons ---------- */
+.cartok-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.cartok-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:0;cursor:pointer;font:inherit;font-weight:600;line-height:1.2;text-decoration:none;transition:filter .15s}
+.cartok-order-btn,.cartok-submit,.cartok-open-wa{background:var(--cartok-bg,#25D366);color:var(--cartok-color,#fff);border-radius:var(--cartok-radius,8px)}
+.cartok-share-btn{background:var(--cartok-sbg,#128C7E);color:var(--cartok-scolor,#fff);border-radius:var(--cartok-sradius,8px)}
+.cartok-btn:hover,.cartok-btn:focus{filter:brightness(.92)}
+.cartok-order-btn:hover,.cartok-order-btn:focus,.cartok-submit:hover,.cartok-open-wa:hover{color:var(--cartok-color,#fff)}
+.cartok-share-btn:hover,.cartok-share-btn:focus{color:var(--cartok-scolor,#fff)}
+.cartok-btn:focus-visible{outline:3px solid #1d2327;outline-offset:2px}
+.cartok-btn[disabled]{opacity:.6;cursor:wait}
+.cartok-icon{flex:none}
+.cartok-notice{flex-basis:100%;color:#b32d2e;font-size:.9em}
+.cartok-notice:empty{display:none}
+.cartok-ctx-shop .cartok-btn{padding:9px 12px;font-size:.9em}
+.cartok-ctx-cart,.cartok-ctx-checkout{margin-top:12px}
+.cartok-ctx-cart .cartok-order-btn{width:100%}
+.cartok-hide-atc .add_to_cart_button,.cartok-hide-atc .single_add_to_cart_button,.cartok-hide-atc .ajax_add_to_cart{display:none!important}
+@media (min-width:783px){.cartok-hide-desktop{display:none!important}}
+
+/* ---------- Checkout disabled (block themes) ---------- */
+.cartok-no-checkout .wc-block-cart__submit-container,.cartok-no-checkout .wp-block-woocommerce-proceed-to-checkout-block,.cartok-no-checkout .wc-block-mini-cart__footer-checkout,.cartok-no-checkout .wp-block-woocommerce-mini-cart-checkout-button-block,.cartok-no-checkout .wc-proceed-to-checkout a.checkout-button{display:none!important}
+
+/* ---------- Floating cart ---------- */
+.cartok-count{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#d63638;color:#fff;font:700 12px/22px system-ui,sans-serif;text-align:center;box-sizing:border-box}
+.cartok-count[hidden]{display:none}
+
+/* ---------- Popup base ---------- */
+.cartok-modal[hidden]{display:none}
+.cartok-modal{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px}
+.cartok-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.cartok-dialog{position:relative;background:#fff;color:#1d2327;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;border-radius:12px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.35);box-sizing:border-box;animation:cartok-pop .2s ease-out}
+.cartok-dialog h3{margin:0 40px 6px 0;font-size:1.25rem;color:inherit}
+.cartok-summary{margin:0 0 12px;color:#50575e;font-size:.95em}
+.cartok-summary:empty{display:none}
+.cartok-x{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:inherit;opacity:.7}
+.cartok-form label{display:block;margin:10px 0 4px;font-weight:600;font-size:.9em;color:inherit}
+.cartok-form input,.cartok-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #c3c4c7;border-radius:6px;font:inherit;background:#fff;color:#1d2327}
+.cartok-form input:focus,.cartok-form textarea:focus{border-color:#2271b1;outline:2px solid #2271b1;outline-offset:0}
+.cartok-form[hidden]{display:none}
+.cartok-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.cartok-error{color:#b32d2e;min-height:1.2em;margin:10px 0 4px;font-size:.9em}
+.cartok-submit,.cartok-open-wa{width:100%;margin-top:6px}
+.cartok-done{text-align:center}.cartok-done[hidden]{display:none}
+body.cartok-open{overflow:hidden}
+
+/* ---------- Cart list inside popup ---------- */
+.cartok-cart[hidden]{display:none}
+.cartok-cart-list{list-style:none;margin:0 0 8px;padding:0}
+.cartok-cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.3)}
+.cartok-ci-name{flex:1;min-width:0;font-weight:600}
+.cartok-ci-name small{display:block;font-weight:400;opacity:.75}
+.cartok-qty{display:inline-flex;align-items:center;gap:6px}
+.cartok-qty button,.cartok-ci-rm{width:28px;height:28px;border:1px solid rgba(128,128,128,.5);border-radius:6px;background:transparent;color:inherit;cursor:pointer;font:inherit;line-height:1;padding:0}
+.cartok-ci-rm{border-color:transparent;color:#d63638;font-size:18px}
+.cartok-ci-price{white-space:nowrap;min-width:64px;text-align:right}
+.cartok-cart-total{text-align:right;font-weight:700;margin:6px 0 4px}
+.cartok-cart-empty{padding:12px 0;opacity:.8}
+
+/* ---------- Templates ---------- */
+@keyframes cartok-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cartok-in-up{from{transform:translateY(100%)}to{transform:none}}
+
+/* 2 / 3 drawers */
+/* 4 bottom sheet */
+.cartok-tpl-bottom-sheet{padding:0;align-items:flex-end}
+.cartok-tpl-bottom-sheet .cartok-dialog{max-width:600px;border-radius:18px 18px 0 0;animation:cartok-in-up .25s ease-out}
+/* 5 fullscreen */
+/* 6 dark */
+.cartok-tpl-dark .cartok-dialog{background:#1d2327;color:#f0f0f1}
+.cartok-tpl-dark .cartok-summary{color:#a7aaad}
+.cartok-tpl-dark .cartok-form input,.cartok-tpl-dark .cartok-form textarea{background:#2c3338;border-color:#50575e;color:#f0f0f1}
+/* 7 whatsapp header */
+/* 8 compact corner */
+/* 9 glass */
+/* 10 minimal */
+/* custom: plain white card, admin CSS overrides */
+
+@media (prefers-reduced-motion:reduce){.cartok-dialog{animation:none!important}.cartok-btn{transition:none}}
+
+/* ---------- v2.1: RTL, stock-alert form, checkout consent ---------- */
+.rtl .cartok-x{right:auto;left:12px}
+.rtl .cartok-dialog h3{margin:0 0 6px 40px}
+.rtl .cartok-ci-price{text-align:left}.rtl .cartok-cart-total{text-align:left}
+.cartok-wa-thanks{margin:18px 0;padding:18px;border:2px solid #25D366;border-radius:12px;text-align:center}
+.cartok-wa-thanks .cartok-btn{display:inline-flex}
